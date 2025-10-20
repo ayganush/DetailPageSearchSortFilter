@@ -1,0 +1,36 @@
+.navbar {
+  background: linear-gradient(135deg, #0d6efd, #6610f2); 
+  padding: 15px 0;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+
+.navbar-container .navlist a {
+  color: white;
+  margin: 0 10px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.navbar-container .navlist a:hover {
+  color: #ffd700; 
+}
+
+
+.navbar-container .wrapper {
+  display: flex;
+  align-items: center;
+}

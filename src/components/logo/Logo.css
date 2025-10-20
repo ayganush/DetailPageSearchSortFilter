@@ -4,15 +4,13 @@
     font-size: 28px;
     letter-spacing: 1px;
     background-clip: text;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
     text-transform: uppercase;
-    text-shadow: 2px 2px 8px rgba(102, 16, 242, 0.3);
+    text-shadow: 2px 2px 8px rgba(241, 239, 245, 0.877);
     transition: transform 0.3s ease, text-shadow 0.3s ease;
 }
 
 .logo:hover {
     transform: scale(1.08);
-    text-shadow: 3px 3px 12px rgba(13, 110, 253, 0.5);
+    text-shadow: 3px 3px 12px rgba(253, 253, 253, 0.5);
     cursor: pointer;
 }

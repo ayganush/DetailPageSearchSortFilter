@@ -2,20 +2,22 @@ import { useFormik } from "formik";
 import "./Register.css";
 import axios from "axios";
 import { registerSchema } from "../../../schemas/register/RegisterSchema";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
 
 const Register = () => {
   const baseUrl = "http://localhost:3000/users";
-
-  let navigate = useNavigate();
+  const navigate = useNavigate();
   const [users, setUsers] = useState([]);
 
-  let getUsers = async () => {
-    let { data } = await axios(baseUrl);
-    setUsers(data);
+  const getUsers = async () => {
+    try {
+      const { data } = await axios(baseUrl);
+      setUsers(data);
+    } catch (error) {
+      console.error("error:", error);
+    }
   };
 
   useEffect(() => {
@@ -32,41 +34,54 @@ const Register = () => {
       confirmPassword: "",
       isLogined: false,
     },
+    validationSchema: registerSchema,
+
     onSubmit: async (values) => {
-      let { username, email } = values;
+      try {
+        console.log("information:", values);
 
-      let existUser = users.find(
-        (user) => user.username == username || user.email == email
-      );
+        const { username, email } = values;
 
-      if (existUser) {
-        toast.error("User already exist");
-      } else {
-        await axios.post("http://localhost:3000/users", values);
-        toast.success("User register Succsess ");
+        const existUser = users.find(
+          (u) => u.username === username || u.email === email
+        );
+
+        if (existUser) {
+          toast.error("!");
+          return;
+        }
+
+        
+        await axios.post(baseUrl, values);
+
+        toast.success("Succesfull!");
         resetForm();
+
         setTimeout(() => {
           navigate("/login");
-        }, 2000);
+        }, 1500);
+      } catch (error) {
+        console.error("error:", error);
+        toast.error("no connection!");
       }
     },
-
-    validationSchema: registerSchema,
   });
 
-  let { firstName, lastName, username, email, password, confirmPassword } =
+  const { firstName, lastName, username, email, password, confirmPassword } =
     values;
 
   return (
     <div className="register-container">
-      <form className="register-form" action="" onSubmit={handleSubmit}>
+      <form className="register-form" onSubmit={handleSubmit}>
         <h2>Register</h2>
+
+        
         <div>
           <div className="label-container">
             <label htmlFor="firstName">Name</label>
-            {errors.firstName ? (
+            {errors.firstName && (
               <span className="error">{errors.firstName}</span>
-            ) : null}
+            )}
           </div>
           <input
             type="text"
@@ -76,12 +91,14 @@ const Register = () => {
             style={errors.firstName ? { borderColor: "red" } : null}
           />
         </div>
+
+        
         <div>
           <div className="label-container">
             <label htmlFor="lastName">Surname</label>
-            {errors.lastName ? (
+            {errors.lastName && (
               <span className="error">{errors.lastName}</span>
-            ) : null}
+            )}
           </div>
           <input
             type="text"
@@ -91,12 +108,14 @@ const Register = () => {
             style={errors.lastName ? { borderColor: "red" } : null}
           />
         </div>
+
+        
         <div>
           <div className="label-container">
             <label htmlFor="username">Username</label>
-            {errors.username ? (
+            {errors.username && (
               <span className="error">{errors.username}</span>
-            ) : null}
+            )}
           </div>
           <input
             type="text"
@@ -106,12 +125,12 @@ const Register = () => {
             style={errors.username ? { borderColor: "red" } : null}
           />
         </div>
+
+        
         <div>
           <div className="label-container">
             <label htmlFor="email">Email</label>
-            {errors.email ? (
-              <span className="error">{errors.email}</span>
-            ) : null}
+            {errors.email && <span className="error">{errors.email}</span>}
           </div>
           <input
             type="email"
@@ -121,12 +140,14 @@ const Register = () => {
             style={errors.email ? { borderColor: "red" } : null}
           />
         </div>
+
+       
         <div>
           <div className="label-container">
             <label htmlFor="password">Password</label>
-            {errors.password ? (
+            {errors.password && (
               <span className="error">{errors.password}</span>
-            ) : null}
+            )}
           </div>
           <input
             type="password"
@@ -136,12 +157,14 @@ const Register = () => {
             style={errors.password ? { borderColor: "red" } : null}
           />
         </div>
+
+        
         <div>
           <div className="label-container">
-            <label htmlFor="confirmPassword">ConfirmPassword</label>
-            {errors.confirmPassword ? (
+            <label htmlFor="confirmPassword">Confirm Password</label>
+            {errors.confirmPassword && (
               <span className="error">{errors.confirmPassword}</span>
-            ) : null}
+            )}
           </div>
           <input
             type="password"
@@ -151,12 +174,14 @@ const Register = () => {
             style={errors.confirmPassword ? { borderColor: "red" } : null}
           />
         </div>
-        <p style={{ padding: "5px 0 0" }}>
-          Already have an account?
-          <Link style={{ color: "aqua" }} to={"/login"}>
+
+        <p style={{ paddingTop: "5px" }}>
+          Already have an account?{" "}
+          <Link style={{ color: "aqua" }} to="/login">
             Sign In
           </Link>
         </p>
+
         <button className="register-btn" type="submit">
           Sign Up
         </button>

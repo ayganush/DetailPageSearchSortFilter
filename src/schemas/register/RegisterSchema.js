@@ -9,7 +9,7 @@ export const registerSchema = yup.object({
     .string()
     .required("password is required")
     .matches(
-      /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/,
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/,
       "Must contain at least 8 characters, one uppercase, one lowercase, one number, and one special character"
     ),
   confirmPassword: yup

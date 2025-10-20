@@ -19,7 +19,7 @@ export const basketSlice = createSlice({
   name: "basket",
   initialState,
   reducers: {
-    // Məhsulu səbətə əlavə et və payload içində count varsa onu istifadə et
+    
     Addbasket: (state, action) => {
       let existProduct = state.basket.find(
         (item) => item.id === action.payload.id
